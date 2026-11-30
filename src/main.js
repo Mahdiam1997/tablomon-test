@@ -91,7 +91,7 @@ $('#memory-image').addEventListener('change', (event) => {
 $('#theme-toggle').addEventListener('click', (event) => { document.body.classList.toggle('theme-dark'); event.currentTarget.textContent = document.body.classList.contains('theme-dark') ? '☀' : '☾'; });
 $('#save-admin').addEventListener('click', () => {
   const title = $('#admin-title').value.trim(); const copy = $('#admin-copy').value.trim(); const moonCopy = $('#admin-moon-copy').value.trim();
-  if (title) $('#hero-title').textContent = title; if (copy) $('#hero-copy').textContent = copy; if (moonCopy) $('#birthday-moon b').textContent = moonCopy;
+  if (title) $('#hero-title').textContent = title; if (copy) $('#hero-copy').textContent = copy; if (moonCopy) $('#moon-title').textContent = moonCopy;
   localStorage.setItem('tablomon-admin', JSON.stringify({ title, copy, moonCopy })); closeDrawers(); showToast('تغییرات نمایشی در همین مرورگر ذخیره شد.');
 });
 $('#checkout-demo').addEventListener('click', () => showToast('اتصال پرداخت در این نسخه‌ی آزمایشی فعال نیست.'));
@@ -104,7 +104,7 @@ function restoreAdminConfig() {
     if (saved.moonCopy) $('#admin-moon-copy').value = saved.moonCopy;
     if (saved.title) $('#hero-title').textContent = saved.title;
     if (saved.copy) $('#hero-copy').textContent = saved.copy;
-    if (saved.moonCopy) $('#birthday-moon b').textContent = saved.moonCopy;
+    if (saved.moonCopy) $('#moon-title').textContent = saved.moonCopy;
   } catch { /* Ignore invalid local demo settings. */ }
 }
 restoreAdminConfig();
