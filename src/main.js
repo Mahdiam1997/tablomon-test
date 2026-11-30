@@ -25,7 +25,7 @@ function showToast(message) {
   showToast.timeout = window.setTimeout(() => toast.classList.remove('show'), 2400);
 }
 function currentDesign() {
-  return { designType, format, date: dateInput.value, mount: $('#mount')?.value ?? 'wall', city: cityInput.value.trim() || 'تهران',
+  return { designType, format, date: dateInput.value, city: cityInput.value.trim() || 'تهران',
     title: titleInput.value.trim() || labels[designType], note: noteInput.value.trim(), audioLink: $('#memory-audio').value.trim(), size: $('#size').value, mount: $('#mount').value, frame: $('#frame').value, moon };
 }
 function updatePreview() {
@@ -89,7 +89,7 @@ form.addEventListener('submit', (event) => {
   const design = currentDesign(); const product = { ...design, phaseLabel: moon.phaseLabel, illumination: moon.illumination, price: FORMAT_PRICES[format] };
   items = addCartItem(items, product); persistCart(); updateCart(); showToast('طرح تأییدشده به سبد خرید اضافه شد.'); openDrawer(cartDrawer);
 });
-$('#cart-open').addEventListener('click', () => openDrawer(cartDrawer)); $('#admin-open').addEventListener('click', () => openDrawer(adminDrawer));
+$('#cart-open').addEventListener('click', () => openDrawer(cartDrawer)); $('#admin-open')?.addEventListener('click', () => openDrawer(adminDrawer));
 scrim.addEventListener('click', closeDrawers); document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDrawers));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawers(); });
 $('#frame').addEventListener('change', updatePreview); $('#size').addEventListener('change', () => { if (['phone','desktop'].includes($('#size').value)) { format = 'wallpaper'; document.querySelectorAll('[data-format]').forEach((choice) => { choice.classList.toggle('selected', choice.dataset.format === 'wallpaper'); choice.setAttribute('aria-pressed', String(choice.dataset.format === 'wallpaper')); }); } updatePreview(); }); $('#mount').addEventListener('change', updatePreview);
