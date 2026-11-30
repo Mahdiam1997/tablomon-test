@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1b3c">
+  <meta name="description" content="ساخت آنلاین تابلوهای شخصی‌سازی‌شده و ماه شب تولد در تابلومون">
+  <title>تابلومون | خاطره‌ات را قاب کن</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="تابلومون، صفحه اصلی"><span class="brandmark" aria-hidden="true">✦</span>تابلومون</a>
+    <nav class="main-nav" aria-label="ناوبری اصلی"><a href="#designer">ساخت تابلو</a><a href="#birthday-moon">ماه شب تولد</a><a href="#catalog">محصولات</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="تغییر حالت روشن یا تاریک">☾</button>
+      <button class="admin-btn" id="admin-open" type="button"><span aria-hidden="true">▦</span>مدیریت فروشگاه</button>
+      <button class="cart-btn" id="cart-open" type="button" aria-label="بازکردن سبد خرید">سبد خرید <span class="cart-count" id="cart-count">۰</span></button>
+    </div>
+  </header>
+
+  <main class="split-layout" id="top">
+    <aside class="preview-panel" aria-label="پیش‌نمایش زنده تابلو">
+      <div class="preview-inner">
+        <p class="live-label"><i></i> پیش‌نمایش زنده · قابل دانلود نیست</p>
+        <h1 id="hero-title">یک لحظه را<br>برای همیشه نگه دار</h1>
+        <p class="hero-copy" id="hero-copy">تاریخ و شهر خاطره‌ات را انتخاب کن؛ طرح ماه و آسمان همان لحظه برایت ساخته می‌شود.</p>
+        <div class="artboard-wrap">
+          <div class="artboard" id="artboard" data-frame="black">
+            <div class="artwork" id="artwork" aria-label="تصویر پیش‌نمایش طرح"></div>
+            <div class="artboard-caption"><span id="preview-title">شبِ به‌یادماندنی</span><small id="preview-meta">تهران · ماه شب تولد</small><em id="preview-note"></em></div>
+          </div>
+          <span class="preview-chip moon-chip"><b>☾</b><span><strong id="phase-name">ماه شب تولد</strong><small id="phase-detail">تاریخ تولد را وارد کن</small></span></span>
+          <span class="preview-chip star-chip"><b>⌖</b><span><strong id="location-label">شهر خاطره</strong><small id="date-label">محل و تاریخ</small></span></span>
+        </div>
+        <div class="preview-footer"><span>طرح تو، با جزئیات دلخواهت</span><span class="mini-avatars" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      </div>
+    </aside>
+
+    <section class="journey" aria-label="ساخت و سفارش تابلو">
+      <div class="journey-content">
+        <section class="intro" id="designer">
+          <span class="eyebrow">طراحی آنلاین تابلومون</span>
+          <h2>خاطره‌ات چه شکلی است؟</h2>
+          <p>نوع تابلو را انتخاب کن و جزئیاتش را تغییر بده. پیش‌نمایش هم‌زمان به‌روز می‌شود.</p>
+        </section>
+
+        <div class="category-grid" role="group" aria-label="نوع تابلو">
+          <button class="category-card selected" type="button" data-design="moon" aria-pressed="true"><span>◐</span><b>ماه شب تولد</b></button>
+          <button class="category-card" type="button" data-design="stars" aria-pressed="false"><span>✦</span><b>نقشه آسمان</b></button>
+          <button class="category-card" type="button" data-design="city" aria-pressed="false"><span>⌖</span><b>نقشه شهر</b></button>
+          <button class="category-card" type="button" data-design="memory" aria-pressed="false"><span>♫</span><b>عکس و صدا</b></button>
+        </div>
+
+        <form id="design-form" novalidate>
+          <div class="form-section-title"><span class="step-badge">۱</span><div><b>جزئیات خاطره</b><small>اطلاعات داخل طرح را وارد کن</small></div></div>
+          <div class="form-grid">
+            <label class="field full">تاریخ خاطره
+              <input id="memory-date" name="date" type="date" required value="2026-11-30">
+            </label>
+            <label class="field">شهر
+              <input id="memory-city" name="city" type="text" maxlength="40" value="تهران" autocomplete="address-level2">
+            </label>
+            <label class="field">عنوان روی تابلو
+              <input id="memory-title" name="title" type="text" maxlength="44" value="شبِ به‌یادماندنی">
+            </label>
+            <label class="field full">متن کوتاه زیر طرح <span class="optional">اختیاری</span>
+              <input id="memory-note" name="note" type="text" maxlength="80" placeholder="مثلاً: اولین دیدار ما">
+            </label>
+            <div class="memory-controls full" id="memory-controls" hidden>
+              <label class="field">عکس دلخواه<input id="memory-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <label class="field">پیوند صدا یا آهنگ <span class="optional">اختیاری</span><input id="memory-audio" type="url" placeholder="https://..."></label>
+              <small>عکس فقط در پیش‌نمایش همین مرورگر نمایش داده می‌شود و به سرور ارسال نمی‌شود.</small>
+            </div>
+          </div>
+
+          <div class="form-section-title option-title"><span class="step-badge">۲</span><div><b>مدل و قاب</b><small>برای چاپ یا تصویر زمینه</small></div></div>
+          <div class="choice-row" role="group" aria-label="قالب خروجی">
+            <button class="choice selected" type="button" data-format="poster" aria-pressed="true"><strong>تابلوی چاپی</strong><small>قاب آماده‌ی دیواری</small></button>
+            <button class="choice" type="button" data-format="wallpaper" aria-pressed="false"><strong>تصویر زمینه</strong><small>مناسب صفحه‌ی موبایل</small></button>
+            <button class="choice" type="button" data-format="bundle" aria-pressed="false"><strong>هر دو</strong><small>تابلو و تصویر زمینه</small></button>
+          </div>
+          <div class="form-grid compact-grid">
+            <label class="field">اندازه
+              <select id="size"><option value="A4">A4 · ۲۱ × ۲۹٫۷</option><option value="A3">A3 · ۲۹٫۷ × ۴۲</option><option value="phone">تصویر موبایل · 9:16</option></select>
+            </label>
+            <label class="field">رنگ قاب
+              <select id="frame"><option value="black">مشکی مات</option><option value="white">سفید</option><option value="wood">چوب طبیعی</option></select>
+            </label>
+          </div>
+
+          <section class="birthday-card" id="birthday-moon">
+            <div class="birthday-icon">☾</div><div><b>ماه شب تولد و تصویر زمینه</b><p>تاریخ تولد را وارد کن و طرح ماه را پیش‌نمایش بگیر. فایل نهایی بعد از ثبت و تکمیل سفارش در بخش دانلودها فعال می‌شود.</p></div>
+          </section>
+          <p class="preview-notice"><span aria-hidden="true">◉</span> پیش‌نمایش برای بررسی طراحی است؛ فایل اصلی از این صفحه قابل دریافت نیست.</p>
+          <label class="approval"><input type="checkbox" id="approve-design"><span>طرح نهایی را بررسی کردم و برای افزودن به سبد خرید تأیید می‌کنم.</span></label>
+          <button class="primary-btn add-cart-btn" id="add-to-cart" type="submit" disabled>تأیید طرح و افزودن به سبد خرید</button>
+          <p class="form-hint" id="form-hint">برای افزودن طرح، تاریخ را وارد و پیش‌نمایش را تأیید کن.</p>
+        </form>
+
+        <section class="products" id="catalog">
+          <div class="section-head"><div><span class="eyebrow">تابلوهای اختصاصی</span><h3>از کجا شروع کنیم؟</h3></div><a href="#designer">ساخت طرح من</a></div>
+          <div class="product-row"><article><span class="product-art star-art">✦</span><b>نقشه‌ی آسمان</b><small>ثبت جای ستاره‌ها در تاریخ مهم</small></article><article><span class="product-art moon-art">◐</span><b>ماه شب تولد</b><small>طرح ماه و تصویر زمینه‌ی شخصی</small></article><article><span class="product-art city-art">⌖</span><b>نقشه‌ی شهر</b><small>یک شهر، یک نقطه‌ی به‌یادماندنی</small></article></div>
+        </section>
+        <footer><span>تابلومون · خاطره‌هایت را قاب کن</span><span>پیش‌نمایش آزمایشی</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer cart-drawer" id="cart-drawer" aria-label="سبد خرید" aria-hidden="true">
+    <div class="drawer-head"><div><h2>سبد خرید</h2><small id="cart-subtitle">هنوز محصولی انتخاب نکرده‌ای</small></div><button class="close-btn" data-close type="button" aria-label="بستن">×</button></div>
+    <div class="drawer-body" id="cart-items"><div class="empty-cart">سبد خریدت فعلاً خالی است.<br><a href="#designer" data-close>ساخت تابلو را شروع کن</a></div></div>
+    <div class="drawer-foot"><div class="cart-total"><span>جمع تقریبی</span><b id="cart-total">۰ تومان</b></div><button class="primary-btn" id="checkout-demo" type="button" disabled>ادامه‌ی ثبت سفارش</button><small>پرداخت آنلاین در این نمونه هنوز متصل نیست.</small></div>
+  </aside>
+
+  <aside class="drawer admin-drawer" id="admin-drawer" aria-label="مدیریت فروشگاه" aria-hidden="true">
+    <div class="drawer-head"><div><h2>مدیریت تابلومون</h2><small>پنل آزمایشی فروشگاه</small></div><button class="close-btn" data-close type="button" aria-label="بستن">×</button></div>
+    <div class="admin-tabs"><button class="active" type="button">نمای کلی</button><button type="button">محتوای صفحه</button><button type="button">محصولات</button></div>
+    <div class="drawer-body">
+      <div class="admin-welcome"><small>پنل مدیریت فروشگاه</small><strong>سلام، مهدی 👋</strong></div>
+      <div class="stats"><div><small>سفارش‌های امروز</small><b id="admin-orders">۱۲</b></div><div><small>محصولات</small><b>۲۸</b></div><div><small>بازدید امروز</small><b>۳۴۶</b></div></div>
+      <label class="field">عنوان هیرو<input id="admin-title" type="text" maxlength="64" value="یک لحظه را برای همیشه نگه دار"></label>
+      <label class="field">توضیح هیرو<textarea id="admin-copy" rows="3">تاریخ و شهر خاطره‌ات را انتخاب کن؛ طرح ماه و آسمان همان لحظه برایت ساخته می‌شود.</textarea></label>
+      <label class="field">پیام بخش ماه تولد<input id="admin-moon-copy" type="text" value="ماه شب تولد و تصویر زمینه"></label>
+      <p class="admin-note">ویرایش‌های این پنل نمایشی هستند و فقط در همین مرورگر نگه داشته می‌شوند.</p>
+    </div>
+    <div class="drawer-foot"><button class="primary-btn" id="save-admin" type="button">ذخیره‌ی تغییرات</button></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
